@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Информационный портал Smart University">
+  <title>Образовательные программы | Smart University</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <span class="brand-mark">S</span>Smart University
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+          <li class="nav-item"><a class="nav-link" href="programs.html">Программы</a></li>
+          <li class="nav-item"><a class="nav-link" href="faculties.html">Факультеты</a></li>
+          <li class="nav-item"><a class="nav-link" href="teachers.html">Преподаватели</a></li>
+          <li class="nav-item"><a class="nav-link" href="news.html">Новости</a></li>
+          <li class="nav-item"><a class="nav-link" href="schedule.html">Расписание</a></li>
+          <li class="nav-item">
+            <a class="btn btn-gold btn-sm ms-lg-2" href="profile.html" id="accountLink">Личный кабинет</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    <div class="page-head">
+      <span class="tag">Образование</span>
+      <h1 class="section-title mt-2">Образовательные программы</h1>
+      <p>Выберите направление, воспользуйтесь поиском и сортировкой. В учебном каталоге можно добавлять, редактировать, удалять и сохранять избранное в LocalStorage.</p>
+    </div>
+
+    <section class="content-card mb-4">
+      <div class="row g-2">
+        <div class="col-md-4">
+          <input id="searchInput" class="form-control" placeholder="Поиск по названию программы...">
+        </div>
+        <div class="col-md-3">
+          <select id="facultyFilter" class="form-select">
+            <option value="all">Все факультеты</option>
+            <option value="it">IT и инженерия</option>
+            <option value="economy">Экономика и бизнес</option>
+            <option value="law">Право</option>
+            <option value="education">Педагогика</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <select id="sortSelect" class="form-select">
+            <option value="default">Без сортировки</option>
+            <option value="az">Название А–Я</option>
+            <option value="za">Название Я–А</option>
+            <option value="priceAsc">Цена: по возрастанию</option>
+            <option value="priceDesc">Цена: по убыванию</option>
+          </select>
+        </div>
+        <div class="col-md-1">
+          <select id="favoritesFilter" class="form-select" aria-label="Фильтр избранного"><option value="all">Все</option><option value="only">Избранное</option></select>
+        </div>
+        <div class="col-md-2">
+          <button class="btn btn-primary w-100" id="addProgramBtn">+ Добавить</button>
+        </div>
+      </div>
+      <div class="small muted mt-2" id="programCount"></div>
+    </section>
+
+    <div id="catalogContainer" class="row g-3"></div>
+
+    <div class="content-card mt-4">
+      <h5 class="section-title">Управление каталогом (CRUD)</h5>
+      <p class="muted small mb-0">CRUD учебного каталога и избранное сохраняются в LocalStorage браузера. Это демонстрационный каталог, отдельно от таблицы programs в Supabase.</p>
+    </div>
+
+    <div class="content-card mt-4"><h2 class="h6 section-title">Проверка TypeScript</h2><p id="typescriptStatus" class="muted mb-0">Загрузка скомпилированных TypeScript-моделей...</p></div>
+
+  <div class="modal fade" id="programModal" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <form id="programForm">
+            <div class="modal-header">
+              <h5 class="modal-title" id="programModalTitle">Новая программа</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              <input type="hidden" id="programId">
+
+              <label class="form-label">Название</label>
+              <input class="form-control mb-3" id="programName" required maxlength="90">
+
+              <label class="form-label">Факультет</label>
+              <select class="form-select mb-3" id="programFaculty">
+                <option value="it">IT и инженерия</option>
+                <option value="economy">Экономика и бизнес</option>
+                <option value="law">Право</option>
+                <option value="education">Педагогика</option>
+              </select>
+
+              <label class="form-label">Стоимость в год (₸)</label>
+              <input class="form-control mb-3" id="programPrice" type="number" min="0" required>
+
+              <label class="form-label">Описание</label>
+              <textarea class="form-control" id="programDescription" rows="3" required></textarea>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-light" data-bs-dismiss="modal">Отмена</button>
+              <button class="btn btn-primary" type="submit">Сохранить</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer py-4 mt-5">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+      <span>© 2026 Smart University. Учебный проект.</span>
+      <span>Информационный портал университета</span>
+    </div>
+  </footer>
+
+  <div class="toast-area" id="toastArea"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/app.js"></script>
+  <script type="module" src="js/typed-demo.js"></script>
+</body>
+</html>

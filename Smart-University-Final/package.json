@@ -1,0 +1,14 @@
+{
+  "name": "smart-university-semester-project",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check:js": "node --check js/app.js && node --check js/components.js && node --check js/supabase-client.js && node --check js/auth.js && node --check js/dashboard.js && node --check js/profile.js && node --check js/schedule.js && node --check js/admin.js && node --check js/teacher.js && node --check js/grades.js && node --check js/typed-demo.js",
+    "test": "npm run check:js && npm run build && node --test tests/*.test.mjs"
+  },
+  "type": "module",
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  }
+}

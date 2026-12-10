@@ -1,0 +1,368 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Информационный портал Smart University">
+    <title>Факультеты | Smart University</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">
+            <span class="brand-mark">S</span>Smart University
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+                <li class="nav-item"><a class="nav-link" href="programs.html">Программы</a></li>
+                <li class="nav-item"><a class="nav-link active" href="faculties.html">Факультеты</a></li>
+                <li class="nav-item"><a class="nav-link" href="teachers.html">Преподаватели</a></li>
+                <li class="nav-item"><a class="nav-link" href="news.html">Новости</a></li>
+                <li class="nav-item"><a class="nav-link" href="schedule.html">Расписание</a></li>
+                <li class="nav-item">
+                    <a class="btn btn-gold btn-sm ms-lg-2" href="profile.html" id="accountLink">
+                        Личный кабинет
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main class="container py-4">
+    <div class="page-head">
+        <span class="tag">Структура университета</span>
+        <h1 class="section-title mt-2">Факультеты</h1>
+        <p>
+            Нажмите на карточку факультета, чтобы открыть полное описание,
+            кафедры и образовательные программы. Переключайте факультеты
+            кнопками, стрелками или свайпом.
+        </p>
+    </div>
+
+    <div class="row g-3" id="facultyList"></div>
+</main>
+
+<div class="modal fade" id="facultyModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content" id="facultySwipeVertical"
+             style="touch-action: pan-x; user-select: none;">
+
+            <div class="modal-header">
+                <div>
+                    <span class="badge text-bg-primary me-2" id="fmBadge">Факультет</span>
+                    <small class="text-muted" id="fmCounter">1 из 4</small>
+                </div>
+
+                <button type="button" class="btn-close"
+                        data-bs-dismiss="modal" aria-label="Закрыть"></button>
+            </div>
+
+            <div class="modal-body" id="fmBody"></div>
+
+            <div class="modal-footer justify-content-between">
+                <button type="button" class="btn btn-outline-secondary" id="fmUpBtn">
+                    ↑ Предыдущий факультет
+                </button>
+
+                <button type="button" class="btn btn-primary" id="fmDownBtn">
+                    ↓ Следующий факультет
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer py-4 mt-5">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+        <span>© 2026 Smart University. Учебный проект.</span>
+        <span>Информационный портал университета</span>
+    </div>
+</footer>
+
+<div class="toast-area" id="toastArea"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/supabase-client.js"></script>
+<script src="js/components.js"></script>
+<script src="js/app.js"></script>
+
+<script>
+(() => {
+    "use strict";
+
+    const faculties = [
+        {
+            icon: "💻",
+            title: "Факультет информационных технологий и инженерии",
+            short: "Подготовка архитекторов ПО, разработчиков высоконагруженных веб-систем, инженеров сетей и специалистов по кибербезопасности.",
+            dean: "Нуртаев Ерлан Бахытович, д.т.н., профессор",
+            building: "Корпус А, 3 этаж, каб. 301",
+            passingScore: "От 95 баллов (ЕНТ)",
+            departments: [
+                "Кафедра программной инженерии и веб-разработки",
+                "Кафедра информационных систем и баз данных",
+                "Кафедра кибербезопасности и сетевых технологий"
+            ],
+            programs: "Программная инженерия, Информационные системы и технологии, Кибербезопасность, Компьютерные сети",
+            about: "Крупнейший технологический факультет университета. Обучение строится по принципу раздельной теории и практики: фундаментальные лекции читают доктора и кандидаты наук, а лабораторные и хакатоны проводят действующие тимлиды и DevOps-инженеры IT-компаний.",
+            careers: "Fullstack-разработчик, Архитектор баз данных, Специалист по информационной безопасности, Сетевой инженер, ML-инженер."
+        },
+        {
+            icon: "📊",
+            title: "Факультет экономики и бизнеса",
+            short: "Формирование компетенций в области цифровой экономики, корпоративных финансов, аналитики рынков и технологического предпринимательства.",
+            dean: "Беков Нурлан Талгатович, к.э.н., доцент",
+            building: "Корпус В, 1 этаж, каб. 105",
+            passingScore: "От 85 баллов (ЕНТ)",
+            departments: [
+                "Кафедра цифровой экономики и аналитики",
+                "Кафедра финансов, учёта и аудита",
+                "Кафедра менеджмента и маркетинга"
+            ],
+            programs: "Цифровая экономика, Менеджмент, Финансы и кредит, Маркетинг",
+            about: "Факультет объединяет классическую экономическую школу с современными цифровыми инструментами: BI-аналитикой, финансовым моделированием, продуктовым менеджментом и управлением IT-проектами.",
+            careers: "Финансовый аналитик, Продуктовый менеджер (PM), Бизнес-аналитик, Бренд-маркетолог, Руководитель проектов."
+        },
+        {
+            icon: "⚖️",
+            title: "Факультет права и социальных наук",
+            short: "Подготовка юристов нового поколения со специализацией в международном, корпоративном и цифровом (IT) праве.",
+            dean: "Толеуова Айжан Сериковна, к.ю.н., доцент",
+            building: "Корпус В, 2 этаж, каб. 210",
+            passingScore: "От 88 баллов (ЕНТ)",
+            departments: [
+                "Кафедра гражданского и корпоративного права",
+                "Кафедра международного и цифрового права",
+                "Кафедра теории государства и социальных коммуникаций"
+            ],
+            programs: "Юриспруденция, Международное право",
+            about: "Студенты проходят практику в юридических клиниках, участвуют в моделях судебных процессов (Moot Court) и изучают правовое регулирование интеллектуальной собственности, защиты данных и электронной коммерции.",
+            careers: "Корпоративный юрист, Специалист по IT-праву и комплаенсу, Юрист-международник, Правовой консультант."
+        },
+        {
+            icon: "📚",
+            title: "Факультет педагогики и гуманитарных наук",
+            short: "Подготовка современных педагогов, психологов и специалистов по межкультурной коммуникации и иностранным языкам.",
+            dean: "Омарова Лейла Сериковна, PhD, ассоциированный профессор",
+            building: "Корпус Г, 2 этаж, каб. 204",
+            passingScore: "От 80 баллов (ЕНТ)",
+            departments: [
+                "Кафедра педагогики и образовательных технологий",
+                "Кафедра психологии развития",
+                "Кафедра иностранных языков и перевода"
+            ],
+            programs: "Педагогика и психология, Иностранные языки",
+            about: "Факультет внедряет цифровые образовательные методики (EdTech), интерактивные языковые лаборатории и программы академической мобильности с зарубежными вузами-партнёрами.",
+            careers: "Преподаватель иностранных языков, Педагог-психолог, Методист образовательных онлайн-платформ, Переводчик."
+        }
+    ];
+
+    let currentIdx = 0;
+    let startY = 0;
+
+    const listEl = document.getElementById("facultyList");
+    const modalEl = document.getElementById("facultyModal");
+    const swipeBox = document.getElementById("facultySwipeVertical");
+    const modal = new bootstrap.Modal(modalEl);
+
+    // Создание карточек факультетов
+    function renderFacultyCards() {
+        listEl.innerHTML = faculties.map((f, idx) => `
+            <div class="col-md-6">
+                <article class="content-card h-100 d-flex flex-column"
+                    style="cursor:pointer;"
+                    data-fac-idx="${idx}"
+                    tabindex="0"
+                    role="button">
+
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h4 class="mb-0">${f.icon} ${f.title}</h4>
+                    </div>
+
+                    <p class="muted mb-3">${f.short}</p>
+
+                    <div class="small mb-2">
+                        <strong>Направления:</strong> ${f.programs}
+                    </div>
+
+                    <div class="small text-muted mb-3">
+                        <strong>Деканат:</strong> ${f.building}
+                    </div>
+
+                    <div class="mt-auto pt-2 border-top small text-primary">
+                        Открыть полное описание и листать ↑↓ →
+                    </div>
+                </article>
+            </div>
+        `).join("");
+    }
+
+    // Отображение информации о факультете
+    function renderFacultyModal(index) {
+        currentIdx = (index + faculties.length) % faculties.length;
+
+        const f = faculties[currentIdx];
+
+        document.getElementById("fmBadge").textContent =
+            `${f.icon} Факультет`;
+
+        document.getElementById("fmCounter").textContent =
+            `${currentIdx + 1} из ${faculties.length}`;
+
+        const deptItems = f.departments
+            .map(d => `<li>${d}</li>`)
+            .join("");
+
+        document.getElementById("fmBody").innerHTML = `
+            <h4 class="mb-3">${f.icon} ${f.title}</h4>
+
+            <p class="mb-3">${f.about}</p>
+
+            <ul class="list-group list-group-flush mb-3">
+
+                <li class="list-group-item">
+                    <strong>Декан факультета:</strong> ${f.dean}
+                </li>
+
+                <li class="list-group-item">
+                    <strong>Расположение деканата:</strong> ${f.building}
+                </li>
+
+                <li class="list-group-item">
+                    <strong>Проходной балл:</strong> ${f.passingScore}
+                </li>
+
+                <li class="list-group-item">
+                    <strong>Образовательные программы:</strong> ${f.programs}
+                </li>
+
+                <li class="list-group-item">
+                    <strong>Кафедры факультета:</strong>
+                    <ul class="mt-2 mb-0">${deptItems}</ul>
+                </li>
+
+                <li class="list-group-item">
+                    <strong>Кем работают выпускники:</strong> ${f.careers}
+                </li>
+
+            </ul>
+
+           
+        `;
+
+        document.getElementById("fmBody").scrollTop = 0;
+    }
+
+    // Открытие факультета
+    function openFaculty(index) {
+        renderFacultyModal(index);
+        modal.show();
+    }
+
+    // Предыдущий факультет
+    function previousFaculty() {
+        renderFacultyModal(currentIdx - 1);
+    }
+
+    // Следующий факультет
+    function nextFaculty() {
+        renderFacultyModal(currentIdx + 1);
+    }
+
+    // Нажатие на карточку
+    listEl.addEventListener("click", event => {
+        const card = event.target.closest("[data-fac-idx]");
+        if (!card) return;
+
+        openFaculty(Number(card.dataset.facIdx));
+    });
+
+    // Открытие карточки клавишами Enter и Space
+    listEl.addEventListener("keydown", event => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+
+        const card = event.target.closest("[data-fac-idx]");
+        if (!card) return;
+
+        event.preventDefault();
+        openFaculty(Number(card.dataset.facIdx));
+    });
+
+    // Кнопки переключения
+    document.getElementById("fmUpBtn")
+        .addEventListener("click", previousFaculty);
+
+    document.getElementById("fmDownBtn")
+        .addEventListener("click", nextFaculty);
+
+    // Переключение стрелками клавиатуры
+    document.addEventListener("keydown", event => {
+        if (!modalEl.classList.contains("show")) return;
+
+        if (event.key === "ArrowUp") {
+            event.preventDefault();
+            previousFaculty();
+        }
+
+        if (event.key === "ArrowDown") {
+            event.preventDefault();
+            nextFaculty();
+        }
+    });
+
+    // Свайп на телефонах
+    swipeBox.addEventListener("touchstart", event => {
+        startY = event.changedTouches[0].clientY;
+    }, { passive: true });
+
+    swipeBox.addEventListener("touchend", event => {
+        const endY = event.changedTouches[0].clientY;
+        const diffY = endY - startY;
+
+        if (Math.abs(diffY) < 60) return;
+
+        if (diffY < 0) {
+            nextFaculty();
+        } else {
+            previousFaculty();
+        }
+    }, { passive: true });
+
+    // Перелистывание мышью
+    swipeBox.addEventListener("mousedown", event => {
+        startY = event.clientY;
+    });
+
+    swipeBox.addEventListener("mouseup", event => {
+        const diffY = event.clientY - startY;
+
+        if (Math.abs(diffY) < 60) return;
+
+        if (diffY < 0) {
+            nextFaculty();
+        } else {
+            previousFaculty();
+        }
+    });
+
+    // Запуск страницы
+    renderFacultyCards();
+
+})();
+</script>
+
+</body>
+</html>

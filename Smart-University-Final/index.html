@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Информационный портал Smart University">
+  <title>Главная | Smart University</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <span class="brand-mark">S</span>Smart University
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+          <li class="nav-item"><a class="nav-link" href="programs.html">Программы</a></li>
+          <li class="nav-item"><a class="nav-link" href="faculties.html">Факультеты</a></li>
+          <li class="nav-item"><a class="nav-link" href="teachers.html">Преподаватели</a></li>
+          <li class="nav-item"><a class="nav-link" href="news.html">Новости</a></li>
+          <li class="nav-item"><a class="nav-link" href="schedule.html">Расписание</a></li>
+          <li class="nav-item">
+            <a class="btn btn-gold btn-sm ms-lg-2" href="profile.html" id="accountLink">Личный кабинет</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    <section class="hero mb-5">
+      <span class="badge text-bg-light mb-3">Единое цифровое пространство</span>
+      <h1 class="display-4">Добро пожаловать в Smart University</h1>
+      <p class="mt-3">Современная цифровая экосистема университета: актуальные образовательные программы, 50 квалифицированных преподавателей, интерактивное расписание, новости и персональный кабинет.</p>
+      <div class="d-flex flex-wrap gap-2 mt-3">
+        <a class="btn btn-gold btn-lg" href="programs.html">Изучить программы</a>
+        <a class="btn btn-outline-light btn-lg" href="schedule.html">Открыть расписание</a>
+      </div>
+    </section>
+
+    <section class="mb-5">
+      <div class="d-flex justify-content-between align-items-end mb-3">
+        <div>
+          <h2 class="section-title">Университет в цифрах</h2>
+          <p class="muted mb-0">Ключевые показатели академической среды</p>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-6 col-lg-3">
+          <div class="stat-card">
+            <div class="stat-number">4</div>
+            <div class="muted">Факультета</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="stat-card">
+            <div class="stat-number">12</div>
+            <div class="muted">Программ обучения</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="stat-card">
+            <div class="stat-number" id="homeTeacherCount">50</div>
+            <div class="muted">Преподавателей</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="stat-card">
+            <div class="stat-number">24/7</div>
+            <div class="muted">Доступ к порталу</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-5">
+      <div class="d-flex justify-content-between align-items-end mb-3">
+        <div>
+          <h2 class="section-title">Популярные направления</h2>
+          <p class="muted mb-0">Востребованные специальности 2026 учебного года</p>
+        </div>
+        <a href="programs.html" class="btn btn-outline-primary btn-sm">Все 12 программ →</a>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-6 col-lg-3">
+          <article class="content-card h-100 d-flex flex-column">
+            <span class="tag mb-2">IT и инженерия</span>
+            <h5>Программная инженерия</h5>
+            <p class="muted small">Проектирование высоконагруженных систем, веб-разработка и DevOps.</p>
+            <div class="mt-auto fw-bold text-primary">950 000 ₸ / год</div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <article class="content-card h-100 d-flex flex-column">
+            <span class="tag mb-2">IT и инженерия</span>
+            <h5>Кибербезопасность</h5>
+            <p class="muted small">Защита корпоративных сетей, криптография и аудит уязвимостей.</p>
+            <div class="mt-auto fw-bold text-primary">900 000 ₸ / год</div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <article class="content-card h-100 d-flex flex-column">
+            <span class="tag mb-2">Экономика</span>
+            <h5>Цифровая экономика</h5>
+            <p class="muted small">Аналитика данных, финтех-продукты и управление цифровым бизнесом.</p>
+            <div class="mt-auto fw-bold text-primary">800 000 ₸ / год</div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <article class="content-card h-100 d-flex flex-column">
+            <span class="tag mb-2">Право</span>
+            <h5>Международное право</h5>
+            <p class="muted small">Правовое сопровождение трансграничных сделок и IT-регулирование.</p>
+            <div class="mt-auto fw-bold text-primary">860 000 ₸ / год</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-5">
+      <h2 class="section-title mb-3">Преимущества и возможности портала</h2>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <article class="content-card h-100">
+            <h5>🎓 Раздельная теория и практика</h5>
+            <p class="muted mb-0">Лекции читают доктора и кандидаты наук, а практику ведут профильные специалисты.</p>
+          </article>
+        </div>
+        <div class="col-md-4">
+          <article class="content-card h-100">
+            <h5>📅 Умное расписание</h5>
+            <p class="muted mb-0">Автоматическая привязка к вашей учебной группе, фильтр по дням и карточки преподавателей.</p>
+          </article>
+        </div>
+        <div class="col-md-4">
+          <article class="content-card h-100">
+            <h5>📊 Электронный журнал</h5>
+            <p class="muted mb-0">Прозрачная система оценивания до 100 баллов с комментариями преподавателей в реальном времени.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-card">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+          <h3 class="section-title mb-1">Последние новости</h3>
+          <p class="muted mb-0">Нажмите на любую карточку, чтобы открыть полный текст и листать статьи.</p>
+        </div>
+        <a href="news.html" class="btn btn-outline-primary">Все новости</a>
+      </div>
+      <div id="homeNews" class="row g-3 mt-2">
+        <p class="muted">Загрузка новостей...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer py-4 mt-5">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+      <span>© 2026 Smart University. Учебный проект.</span>
+      <span>Информационный портал университета</span>
+    </div>
+  </footer>
+
+  <div class="toast-area" id="toastArea"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
